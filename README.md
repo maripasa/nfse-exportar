@@ -38,3 +38,7 @@ e escolha o `manifest.json`. A extensão some quando o Firefox fecha (vou resolv
 1. Entre no Emissor Nacional. O ícone **N** fica verde no site do portal NFS-e.
 2. Clique no ícone, escolha competência ou data de emissão e clique em **Gerar planilha**.
 3. Escolha onde salvar o arquivo.
+
+---
+
+Projeto independente, sem vínculo com a Receita Federal ou o Portal da NFS-e.
