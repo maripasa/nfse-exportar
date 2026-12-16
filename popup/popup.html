@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exportar notas emitidas</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="logo" aria-hidden="true">N</span>
+    <h1>Exportar notas emitidas</h1>
+  </header>
+
+  <!-- Fora do portal / sem login / precisa recarregar -->
+  <section id="aviso" hidden>
+    <p id="aviso-texto"></p>
+    <button id="abrir-portal" type="button" hidden>Abrir o Emissor Nacional</button>
+  </section>
+
+  <form id="formulario" hidden>
+    <p class="logado" id="logado"></p>
+
+    <fieldset class="modos">
+      <legend>Buscar por</legend>
+      <label><input type="radio" name="modo" value="competencia" checked> Competência</label>
+      <label><input type="radio" name="modo" value="emissao"> Data de emissão</label>
+    </fieldset>
+
+    <div id="campos-competencia" class="campos">
+      <div class="linha">
+        <span class="rotulo">De</span>
+        <select id="comp-de-mes" aria-label="Mês inicial"></select>
+        <select id="comp-de-ano" aria-label="Ano inicial"></select>
+      </div>
+      <div class="linha">
+        <span class="rotulo">Até</span>
+        <select id="comp-ate-mes" aria-label="Mês final"></select>
+        <select id="comp-ate-ano" aria-label="Ano final"></select>
+      </div>
+      <p class="dica">Inclui os dois meses. Ex.: de 11 até 12 = novembro e dezembro.</p>
+    </div>
+
+    <div id="campos-emissao" class="campos" hidden>
+      <div class="linha">
+        <label class="rotulo" for="emi-de">De</label>
+        <input type="date" id="emi-de">
+      </div>
+      <div class="linha">
+        <label class="rotulo" for="emi-ate">Até</label>
+        <input type="date" id="emi-ate">
+      </div>
+      <p class="dica">Para um único dia, use a mesma data nos dois campos.</p>
+    </div>
+
+    <button id="gerar" type="submit">Gerar planilha</button>
+  </form>
+
+  <progress id="barra" max="1" value="0" hidden></progress>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

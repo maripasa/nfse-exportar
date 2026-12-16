@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "NFS-e — Exportar notas emitidas",
+  "short_name": "NFS-e Exportar",
+  "version": "0.1.0",
+  "description": "Exporta as notas emitidas no Emissor Nacional da NFS-e para uma planilha Excel, por competência ou data de emissão.",
+  "icons": {
+    "16": "icons/n-ativo-16.png",
+    "32": "icons/n-ativo-32.png",
+    "48": "icons/n-ativo-48.png",
+    "128": "icons/n-ativo-128.png"
+  },
+  "action": {
+    "default_title": "Exportar notas emitidas (NFS-e)",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/n-inativo-16.png",
+      "32": "icons/n-inativo-32.png",
+      "48": "icons/n-inativo-48.png",
+      "128": "icons/n-inativo-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.nfse.gov.br/EmissorNacional/*"],
+      "js": ["xlsx.js", "core.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["downloads"],
+  "host_permissions": ["https://www.nfse.gov.br/EmissorNacional/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nfse-exportar@nfse.local",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
